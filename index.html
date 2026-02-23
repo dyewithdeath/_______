@@ -2,10 +2,16 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<title>Sound App</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound App</title>
+
 <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<link rel="apple-touch-icon" href="icon-192.png">
+
 <style>
 body {
     margin: 0;
@@ -22,19 +28,26 @@ button {
 }
 </style>
 </head>
-<body>    
+<body>
 
-<button onclick="play()">▶ PLAY</button>
+<button id="playBtn">▶ PLAY</button>
 
 <audio id="audio">
     <source src="priviet-sofiko.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-function play() {
-    const a = document.getElementById("audio");
-    a.currentTime = 0;
-    a.play();
+const btn = document.getElementById("playBtn");
+const audio = document.getElementById("audio");
+
+btn.addEventListener("click", () => {
+    audio.currentTime = 0;
+    audio.play();
+});
+
+// реєстрація service worker
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
 }
 </script>
 
